@@ -143,5 +143,4 @@ public class Task {
     @Column(name="updated",  nullable = false)
     private Instant updated;
 
-
 }

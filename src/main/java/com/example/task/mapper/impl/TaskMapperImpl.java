@@ -1,8 +1,10 @@
 package com.example.task.mapper.impl;
 
 import com.example.task.domain.CreateTaskRequest;
+import com.example.task.domain.UpdateTaskRequest;
 import com.example.task.domain.dto.CreateTaskRequestDto;
 import com.example.task.domain.dto.TaskDto;
+import com.example.task.domain.dto.UpdateTaskRequestDto;
 import com.example.task.domain.entity.Task;
 import com.example.task.mapper.TaskMapper;
 import org.springframework.stereotype.Component;
@@ -15,6 +17,17 @@ public class TaskMapperImpl implements TaskMapper {
                 dto.title(),
                 dto.description(),
                 dto.deuDate(),
+                dto.priority()
+        );
+    }
+
+    @Override
+    public UpdateTaskRequest fromDto(UpdateTaskRequestDto dto) {
+        return new  UpdateTaskRequest(
+                dto.title(),
+                dto.description(),
+                dto.deuDate(),
+                dto.status(),
                 dto.priority()
         );
     }
